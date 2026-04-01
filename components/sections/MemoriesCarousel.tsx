@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import anime from 'animejs'
+import { animate, stagger } from 'animejs'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { MediaCard } from '@/components/ui/MediaCard'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -25,13 +25,12 @@ export function MemoriesCarousel() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            anime({
-              targets: '.memory-card',
+            animate('.memory-card', {
               translateX: [100, 0],
               opacity: [0, 1],
-              delay: anime.stagger(100),
+              delay: stagger(100),
               duration: 500,
-              easing: 'easeOutQuad',
+              ease: 'outQuad',
             })
             observer.disconnect()
           }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type RefObject } from 'react'
-import anime from 'animejs'
+import { animate, stagger as animeStagger, type AnimationParams } from 'animejs'
 
 interface AnimeEntranceOptions {
   delay?: number
@@ -37,12 +37,11 @@ export function useAnimeEntrance<T extends HTMLElement>(
 
             const targets = stagger > 0 ? element.children : element
 
-            const animationConfig: anime.AnimeParams = {
-              targets,
+            const animationConfig: AnimationParams = {
               opacity: [0, 1],
               duration,
-              delay: stagger > 0 ? anime.stagger(stagger, { start: delay }) : delay,
-              easing: 'easeOutQuad',
+              delay: stagger > 0 ? animeStagger(stagger, { start: delay }) : delay,
+              ease: 'outQuad',
             }
 
             if (from === 'translateY') {
@@ -53,7 +52,7 @@ export function useAnimeEntrance<T extends HTMLElement>(
               animationConfig.scale = [0.8, 1]
             }
 
-            anime(animationConfig)
+            animate(targets, animationConfig)
 
             observer.disconnect()
           }

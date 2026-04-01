@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useMemo } from 'react'
-import anime from 'animejs'
+import { animate, stagger } from 'animejs'
 import { ChevronDown } from 'lucide-react'
 import { BIRTHDAY_CONFIG } from '@/lib/constants'
 
@@ -26,13 +26,12 @@ export function HeroSection() {
     if (hasAnimated.current) return
     hasAnimated.current = true
 
-    anime({
-      targets: lettersRef.current,
+    animate(lettersRef.current, {
       translateY: [40, 0],
       opacity: [0, 1],
       duration: 600,
-      delay: anime.stagger(80),
-      easing: 'easeOutQuad',
+      delay: stagger(80),
+      ease: 'outQuad',
     })
   }, [])
 

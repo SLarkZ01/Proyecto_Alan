@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useEffect, memo } from 'react'
-import anime from 'animejs'
+import { animate } from 'animejs'
 
 interface CountdownUnitProps {
   value: number
@@ -17,11 +17,10 @@ export const CountdownUnit = memo(function CountdownUnit({
 
   useEffect(() => {
     if (prevValueRef.current !== value && numberRef.current) {
-      anime({
-        targets: numberRef.current,
+      animate(numberRef.current, {
         rotateX: [0, -90, 0],
         duration: 300,
-        easing: 'easeInOutQuad',
+        ease: 'inOutQuad',
       })
     }
     prevValueRef.current = value
